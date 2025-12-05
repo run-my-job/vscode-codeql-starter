@@ -1,18 +1,19 @@
 # Ensures the `ql` submodule is up to date, creating a PR if necessary.
 name: Update CodeQL submodule
 on:
-  workflow_dispatch:
+  workflow_dispatch: null
 
 jobs:
   update-codeql-submodule:
     name: Update CodeQL submodule
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
     env:
       # Unique branch name for each run of this workflow.
-      BRANCH_NAME: 'update-codeql-submodule-${{ github.run_id }}-${{ github.run_attempt }}'
+      BRANCH_NAME: 'update-codeql-submodule-${{ github.run_id }}-${{ github.run_attempt
+        }}'
     steps:
       - name: Checkout
         uses: actions/checkout@v3
@@ -60,7 +61,7 @@ jobs:
         shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
+        run: |-
           git commit -m "Update CodeQL submodule"
           CODEQL_SHA_AFTER="$(git rev-parse @:./ql)"
           echo "CODEQL_SHA_AFTER=$CODEQL_SHA_AFTER"

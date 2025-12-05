@@ -8,9 +8,10 @@ on:
     types: [completed]
 
 jobs:
-   report-failure:
-    runs-on: ubuntu-latest
-    if: ${{ github.repository == 'github/vscode-codeql-starter' && github.event.workflow_run.conclusion == 'failure' }}
+  report-failure:
+    runs-on: puzl-ubuntu-latest
+    if: ${{ github.repository == 'github/vscode-codeql-starter' && 
+      github.event.workflow_run.conclusion == 'failure' }}
     permissions:
       issues: write
     steps:
